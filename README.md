@@ -13,11 +13,11 @@ Optimisations ORM (`select_related` / `prefetch_related`) pour limiter les requ�
 ---
 
 ## Fonctions principales
-- Gestion utilisateurs (inscription, login JWT)
+- Gestion des utilisateurs (inscription, login JWT)
 - Projets : création, type (backend/frontend/ios/android), auteur, contributeurs
 - Issues : statut, priorité, tag, attribution à un contributeur
 - Commentaires rattachés aux issues
-- Permissions : contributeurs accèdent aux ressources du projet ; seul l’auteur peut modifier/supprimer sa ressource
+- Permissions : les contributeurs accèdent aux ressources du projet ; seul l’auteur peut modifier/supprimer sa ressource
 - Validation RGPD de base (consentements, âge minimum)
 
 ---
@@ -26,17 +26,17 @@ Optimisations ORM (`select_related` / `prefetch_related`) pour limiter les requ�
 
 - Consentements : champs (`can_be_contacted`) et (`can_data_be_shared`) collectés à l'inscription.
 - Âge minimum : validation (≥ 15 ans) dans le serializer d'inscription.
-- Minimisation des données exposées : les réponses exposent l’author par username 
-- Droit à l’oubli / anonymisation : modèles configurables pour on_delete=SET_NULLafin de permettre anonymisation plutôt que perte de données collectives.
+- Minimisation des données exposées : les réponses exposent l’auteur par son nom d’utilisateur (username) 
+- Droit à l’oubli / anonymisation : modèles configurés avec `on_delete=SET_NULL` afin de permettre l’anonymisation plutôt que la perte de données collectives.
 - Authentification : JWT (djangorestframework-simplejwt) pour sécuriser l’accès API.
 - Permissions fines : IsAuthor, IsCollab, IsAuthorOfProject pour contrôler lecture/écriture au niveau objet.
 - Protection contre N+1 : utilisation de select_related / prefetch_related pour limiter les requêtes inutiles.
-- Pas d’exposition de passwords : champs password en (`write_only`) dans les serializers.
+- Pas d’exposition des mots de passe : champs password en `write_only` dans les serializers.
 
 ## Installation (complète)
 
 ### Prérequis
-- Python 3.10+ (compatible 3.12)
+- Python 3.12+
 - Poetry
 - Git
 - (optionnel) PostgreSQL / autre base si voulu (par défaut SQLite)
@@ -45,8 +45,8 @@ Optimisations ORM (`select_related` / `prefetch_related`) pour limiter les requ�
 
 **Étape 1 : Cloner le repository**
 ```bash
-git clone https://github.com/MaximeJB/softdesk/
-cd SoftDesk
+git clone https://github.com/MaximeJB/Softdesk.git
+cd Softdesk
 ```
 
 **Étape 2 : Installer les dépendances**
@@ -56,7 +56,7 @@ poetry install
 
 **Étape 3 : Activer l'environnement virtuel**
 ```bash
-poetry shell
+eval $(poetry env activate)
 ```
 
 **Étape 4 : Appliquer les migrations de base de données**
@@ -64,7 +64,7 @@ poetry shell
 python manage.py migrate
 ```
 
-**Étape 5 (optionnel) : Créer un superutilisateur**
+**Étape 5 (optionnelle) : Créer un superutilisateur**
 ```bash
 python manage.py createsuperuser
 ```
@@ -149,3 +149,4 @@ POST   /projects/{id}/issues/{id}/comments/       # Créer un commentaire
 GET    /projects/{id}/issues/{id}/comments/{id}/  # Détails
 PUT    /projects/{id}/issues/{id}/comments/{id}/  # Modifier (auteur uniquement)
 DELETE /projects/{id}/issues/{id}/comments/{id}/  # Supprimer (auteur uniquement)
+```
